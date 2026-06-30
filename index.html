@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile | Link Bio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Enter Screen Overlay -->
+    <div id="enter-screen">
+        <h1 class="enter-text">Click để vào</h1>
+    </div>
+
+    <div id="background">
+        <!-- Background image will be set in CSS -->
+        <div class="stars"></div>
+        <div class="twinkling"></div>
+    </div>
+
+    <!-- Volume icon (decorative) -->
+    <div class="volume-control hide-initially" title="Play Music" id="vol-btn">
+        <i class="fas fa-volume-up"></i>
+    </div>
+
+    <div class="container hide-initially" id="main-content">
+        <div class="profile-card glassmorphism">
+            <div class="avatar-container">
+                <img src="avatar.gif" alt="Avatar" class="avatar" id="avatar-img">
+                <div class="status-indicator"></div>
+            </div>
+            
+            <h1 class="name">ZANE ROBLOX</h1>
+            <div class="status-badge">
+                <i class="fas fa-moon"></i>
+                <span>currently doing nothing</span>
+            </div>
+
+            <div class="social-links">
+                <a href="https://www.facebook.com/duy.ha.559370/" class="social-icon facebook" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.facebook.com/duy.ha.559370/" class="social-icon messenger" title="Messenger"><i class="fab fa-facebook-messenger"></i></a>
+                <a href="https://zalo.me/0373371907" class="social-icon zalo" title="Zalo">
+                    <span class="zalo-text">Z</span>
+                </a>
+                <a href="https://discord.com/users/paulroblox1907" class="social-icon discord" title="Discord"><i class="fab fa-discord"></i></a>
+                <a href="https://www.tiktok.com/@zanerobloxuytin" class="social-icon tiktok" title="TikTok"><i class="fab fa-tiktok"></i></a>
+            </div>
+
+            <div class="crypto-section">
+                <div class="crypto-box" onclick="copyToClipboard('ltc-address')">
+                    <div class="crypto-info">
+                        <i class="fa-brands fa-litecoin-l" style="color: #345D9D;"></i>
+                        <span>LTC</span>
+                    </div>
+                    <span class="crypto-address" id="ltc-address-display">LTC</span>
+                    <i class="fas fa-copy copy-icon"></i>
+                </div>
+
+                <div class="crypto-box" onclick="copyToClipboard('usdt-address')">
+                    <div class="crypto-info">
+                        <img src="https://cryptologos.cc/logos/tether-usdt-logo.svg" alt="USDT" width="18" height="18" style="margin-right: 2px;">
+                        <span>USDT</span> <span class="network-badge">BEP20</span>
+                    </div>
+                    <span class="crypto-address" id="usdt-address-display">USDT BEP 20</span>
+                    <i class="fas fa-copy copy-icon"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast">
+        <i class="fas fa-check-circle"></i> 
+        <span>Copied to clipboard!</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

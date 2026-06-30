@@ -1,0 +1,446 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    color: #fff;
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #000;
+}
+
+/* --- Animated Background --- */
+#background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: url('bg.gif') no-repeat center center;
+    background-size: cover;
+}
+
+/* Add a dark overlay so text is readable */
+#background::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(2, 1, 17, 0.4) 0%, rgba(0, 0, 34, 0.8) 100%);
+    z-index: 0;
+}
+
+.stars, .twinkling {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    z-index: 1;
+}
+
+/* We use a repeating star pattern for animation */
+.stars {
+    background: transparent url('https://raw.githubusercontent.com/WebpageFX/starfield/master/stars.png') repeat top center;
+}
+
+.twinkling {
+    background: transparent url('https://raw.githubusercontent.com/WebpageFX/starfield/master/twinkling.png') repeat top center;
+    animation: move-twink-back 200s linear infinite;
+}
+
+@keyframes move-twink-back {
+    from {background-position: 0 0;}
+    to {background-position: -10000px 5000px;}
+}
+
+/* Container & Glassmorphism */
+.container {
+    width: 100%;
+    max-width: 480px;
+    padding: 20px;
+    z-index: 10;
+}
+
+.glassmorphism {
+    background: rgba(15, 15, 25, 0.45);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 30px;
+    padding: 45px 35px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+}
+
+.glassmorphism:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+/* Profile Elements */
+.avatar-container {
+    position: relative;
+    width: 130px;
+    height: 130px;
+    margin: 0 auto 35px; /* Increased margin for the fiery border */
+    z-index: 1; /* Keep avatar above the flame */
+}
+
+/* Fiery Animated Frame */
+.avatar-container::before, .avatar-container::after {
+    content: '';
+    position: absolute;
+    top: -8px; left: -8px; right: -8px; bottom: -8px;
+    background: linear-gradient(45deg, #ff0000, #ff5e00, #ffb300, #ff0000, #ff5e00);
+    background-size: 300%;
+    border-radius: 50%;
+    z-index: -1;
+    animation: fire-ring 3s linear infinite;
+}
+
+.avatar-container::after {
+    filter: blur(15px);
+    opacity: 0.9;
+}
+
+@keyframes fire-ring {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 300% 50%; }
+}
+
+.avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #111; /* Dark border to contrast with the fire */
+    animation: glow 3s infinite alternate;
+}
+
+.status-indicator {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    width: 24px;
+    height: 24px;
+    background-color: #23a559; /* Discord green */
+    border-radius: 50%;
+    border: 4px solid #1a1a24;
+}
+
+@keyframes glow {
+    0% { box-shadow: 0 0 15px rgba(255, 0, 0, 0.3); border-color: rgba(255, 0, 0, 0.4); }
+    100% { box-shadow: 0 0 35px rgba(255, 0, 0, 0.8), 0 0 15px rgba(255, 255, 255, 0.4); border-color: rgba(255, 0, 0, 0.9); }
+}
+
+.name {
+    font-size: 36px;
+    font-weight: 900;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    /* Fiery text gradient */
+    background: linear-gradient(to right, #ff0000, #ff7300, #fffb00, #ff7300, #ff0000);
+    background-size: 200% auto;
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: text-shine 2s linear infinite;
+    /* Glow shadow */
+    filter: drop-shadow(0 0 10px rgba(255, 60, 0, 0.6)) drop-shadow(0 0 20px rgba(255, 0, 0, 0.4));
+}
+
+@keyframes text-shine {
+    to { background-position: 200% center; }
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 35px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.status-badge i {
+    color: #ffd700;
+}
+
+/* Social Links */
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.social-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.07);
+    color: #fff;
+    font-size: 22px;
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    position: relative;
+    overflow: hidden;
+}
+
+.social-icon::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: inherit;
+    z-index: -1;
+    transition: all 0.3s ease;
+    opacity: 0;
+}
+
+.social-icon:hover {
+    transform: translateY(-5px) scale(1.1);
+}
+
+.social-icon:hover::before {
+    opacity: 1;
+}
+
+@keyframes glow-fb { 0% { box-shadow: 0 0 5px #1877F2, inset 0 0 2px #1877F2; border-color: rgba(24, 119, 242, 0.5); } 100% { box-shadow: 0 0 20px #1877F2, inset 0 0 10px #1877F2; border-color: #1877F2; } }
+@keyframes glow-ms { 0% { box-shadow: 0 0 5px #00B2FF, inset 0 0 2px #00B2FF; border-color: rgba(0, 178, 255, 0.5); } 100% { box-shadow: 0 0 20px #00B2FF, inset 0 0 10px #00B2FF; border-color: #00B2FF; } }
+@keyframes glow-zl { 0% { box-shadow: 0 0 5px #0068FF, inset 0 0 2px #0068FF; border-color: rgba(0, 104, 255, 0.5); } 100% { box-shadow: 0 0 20px #0068FF, inset 0 0 10px #0068FF; border-color: #0068FF; } }
+@keyframes glow-dc { 0% { box-shadow: 0 0 5px #5865F2, inset 0 0 2px #5865F2; border-color: rgba(88, 101, 242, 0.5); } 100% { box-shadow: 0 0 20px #5865F2, inset 0 0 10px #5865F2; border-color: #5865F2; } }
+@keyframes glow-tk { 0% { box-shadow: 0 0 5px #ff0050, inset 0 0 2px #00f2fe; border-color: rgba(255, 0, 80, 0.5); } 100% { box-shadow: 0 0 20px #ff0050, inset 0 0 10px #00f2fe; border-color: #ff0050; } }
+
+.facebook { animation: glow-fb 2s infinite alternate; color: #1877F2; }
+.messenger { animation: glow-ms 2s infinite alternate 0.2s; color: #00B2FF; }
+.zalo-text { font-weight: 800; font-size: 24px; font-family: sans-serif; letter-spacing: -1px; }
+.zalo { animation: glow-zl 2s infinite alternate 0.4s; color: #0068FF; }
+.discord { animation: glow-dc 2s infinite alternate 0.6s; color: #5865F2; }
+.tiktok { animation: glow-tk 2s infinite alternate 0.8s; color: #fff; text-shadow: 2px 2px 0px #00f2fe, -2px -2px 0px #ff0050; }
+
+.facebook:hover { background: #1877F2; color: #fff; box-shadow: 0 0 35px #1877F2 !important; }
+.messenger:hover { background: #00B2FF; color: #fff; box-shadow: 0 0 35px #00B2FF !important; }
+.zalo:hover { background: #0068FF; color: #fff; box-shadow: 0 0 35px #0068FF !important; }
+.discord:hover { background: #5865F2; color: #fff; box-shadow: 0 0 35px #5865F2 !important; }
+.tiktok:hover { background: #000000; color: #fff; box-shadow: 0 0 35px #ff0050, 0 0 45px #00f2fe !important; }
+
+/* Crypto Section */
+.crypto-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+@keyframes glow-crypto {
+    0% { box-shadow: 0 0 5px rgba(0, 242, 254, 0.1), inset 0 0 2px rgba(0, 242, 254, 0.1); border-color: rgba(0, 242, 254, 0.2); }
+    100% { box-shadow: 0 0 20px rgba(0, 242, 254, 0.6), inset 0 0 10px rgba(0, 242, 254, 0.3); border-color: rgba(0, 242, 254, 0.8); }
+}
+
+.crypto-box {
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(0, 242, 254, 0.2);
+    border-radius: 16px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+    animation: glow-crypto 2s infinite alternate;
+}
+
+.crypto-box::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%; width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+    transition: all 0.5s ease;
+}
+
+.crypto-box:hover::before {
+    left: 100%;
+}
+
+.crypto-box:hover {
+    background: rgba(0, 242, 254, 0.1);
+    border-color: #00f2fe !important;
+    box-shadow: 0 0 35px rgba(0, 242, 254, 0.8), inset 0 0 15px rgba(0, 242, 254, 0.5) !important;
+    transform: scale(1.03);
+}
+
+.crypto-box:active {
+    transform: scale(0.98);
+}
+
+.crypto-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 16px;
+    min-width: 90px;
+}
+
+.crypto-info i {
+    font-size: 1.4rem;
+}
+
+.network-badge {
+    font-size: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 2px 6px;
+    border-radius: 8px;
+    font-weight: 400;
+    color: #aaa;
+}
+
+.crypto-address {
+    font-family: monospace;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.5);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 140px;
+    flex-grow: 1;
+    text-align: left;
+    margin: 0 10px;
+}
+
+.copy-icon {
+    color: rgba(255, 255, 255, 0.3);
+    transition: color 0.2s ease;
+    font-size: 1.1rem;
+}
+
+.crypto-box:hover .copy-icon {
+    color: #fff;
+}
+
+/* Toast Notification */
+#toast {
+    position: fixed;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: rgba(255, 255, 255, 0.95);
+    color: #111;
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#toast i {
+    color: #23a559;
+    font-size: 18px;
+}
+
+#toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+}
+
+/* Volume control */
+.volume-control {
+    position: fixed;
+    top: 25px;
+    left: 25px;
+    width: 45px;
+    height: 45px;
+    background: rgba(15, 15, 25, 0.4);
+    backdrop-filter: blur(10px);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    z-index: 100;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.volume-control:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.1);
+}
+
+/* Enter Screen */
+#enter-screen {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.4); /* Slightly dark overlay without blur */
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.enter-text {
+    font-size: 36px;
+    font-weight: 800;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    animation: enter-glow 1.5s infinite alternate;
+}
+
+@keyframes enter-glow {
+    0% { text-shadow: 0 0 10px rgba(255,255,255,0.5), 0 0 20px rgba(0, 242, 254, 0.5); opacity: 0.7; transform: scale(0.98); }
+    100% { text-shadow: 0 0 20px #fff, 0 0 40px #00f2fe, 0 0 60px #00f2fe; opacity: 1; transform: scale(1.05); }
+}
+
+.fade-out {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* Reveal Animations */
+.hide-initially {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.reveal-content {
+    animation: revealAnim 1.2s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+}
+
+@keyframes revealAnim {
+    0% { opacity: 0; transform: translateY(40px) scale(0.95); }
+    100% { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+}
